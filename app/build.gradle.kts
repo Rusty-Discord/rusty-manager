@@ -7,33 +7,27 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-/** Valenced's Reseam patches public key. */
-val patchesPublicKey = providers.gradleProperty("patchesPublicKey").orNull.orEmpty().also {
-    require(it.matches(Regex("[0-9a-f]{64}"))) {
-        "Set patchesPublicKey in gradle.properties to the hex public key Valenced patch bundle is signed with"
-    }
-}
+/** The Rusty source the bundled patcher was built from, for the logs. CI passes it. */
+val patcherRef = providers.gradleProperty("patcherRef").orNull.orEmpty().ifBlank { "unknown" }
 
 android {
-    namespace = "app.valenced.manager"
+    namespace = "dev.dariussbezy.rusty.manager"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.valenced.manager"
+        applicationId = "dev.dariussbezy.rusty.manager"
         minSdk = 28
         targetSdk = 34
         versionName = version.toString()
-        versionCode = versionName!!.removePrefix("v").split("-").first().replace(".", "").toInt()
+        versionCode = versionName!!.removePrefix("v").substringBefore("-").split(".").map { it.toInt() }
+            .let { (major, minor, patch) -> major * 10000 + minor * 100 + patch }
 
-        buildConfigField("String", "MOD_NAME", "\"Valenced\"")
-        buildConfigField("String", "REPO", "\"Valenced/valenced\"")
-        buildConfigField("String", "BUNDLE_PUBLIC_KEY", "\"$patchesPublicKey\"")
-        buildConfigField("String", "ORG_LINK", "\"https://github.com/Valenced\"")
-        buildConfigField("String", "INVITE_LINK", "\"https://discord.com/invite/dtBTQHYSx4\"")
-        buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"app.valenced\"")
-        buildConfigField("int", "MODDED_APP_ICON", "0xFF37EBFF")
-        buildConfigField("int", "MODDED_APP_ICON_ALPHA", "0xFFFBB33C")
-        buildConfigField("int", "MODDED_APP_ICON_OTHER", "0xFFD3575E")
+        buildConfigField("String", "MOD_NAME", "\"Rusty\"")
+        buildConfigField("String", "REPO", "\"dariussbezy/Rusty\"")
+        buildConfigField("String", "MANAGER_REPO", "\"dariussbezy/rusty-manager\"")
+        buildConfigField("String", "ORG_LINK", "\"https://github.com/dariussbezy\"")
+        buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"com.discord\"")
+        buildConfigField("String", "PATCHER_REF", "\"$patcherRef\"")
 
         buildConfigField("String", "GIT_BRANCH", "\"${getCurrentBranch()}\"")
         buildConfigField("String", "GIT_COMMIT", "\"${getLatestCommit()}\"")
@@ -43,6 +37,11 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+
+        // Rusty only ships an arm64 Android loader, and the bundled patcher is built for it.
+        ndk {
+            abiFilters += "arm64-v8a"
         }
     }
 
@@ -91,6 +90,11 @@ android {
     }
 
     packaging {
+        // The patcher is an executable shipped as lib*.so, which Android only runs from the
+        // extracted native library directory.
+        jniLibs {
+            useLegacyPackaging = true
+        }
         resources {
             // Reflection symbol list (https://stackoverflow.com/a/41073782/13964629)
             excludes += "/**/*.kotlin_builtins"
@@ -128,7 +132,8 @@ dependencies {
     implementation(libs.aboutlibraries.core)
     implementation(libs.kotlinx.datetime)
     implementation(libs.kotlinx.collections)
-    implementation(libs.reseam.sdk)
+
+    testImplementation(libs.junit)
 }
 
 fun getCurrentBranch(): String? =

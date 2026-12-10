@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name" translatable="false">Valenced Manager</string>
+    <string name="app_name" translatable="false">Rusty Manager</string>
 
     <string name="cd_library_author">Author: %1$s</string>
     <string name="cd_library_license">License: %1$s</string>
@@ -11,7 +11,9 @@
     <string name="msg_five_left">5 more taps</string>
     <string name="msg_two_left">2 more taps</string>
     <string name="msg_loading">Loading…</string>
-    <string name="msg_patches_unavailable">Patches unavailable</string>
+    <string name="msg_release_unavailable">Rusty release unavailable</string>
+    <string name="msg_not_rusty">not Rusty</string>
+    <string name="msg_other_signer">The installed app is signed with another key, so Rusty can\'t update it. Uninstall it first, which signs you out of Discord.</string>
     <string name="msg_downgrade">Downgrade</string>
     <string name="msg_downgrade_disallowed">Cannot downgrade, try uninstalling first</string>
     <string name="msg_unlocked">You are now a developer</string>
@@ -24,18 +26,18 @@
     <string name="msg_download_verify_failed">Could not verify downloaded file, check logs for more details</string>
     <string name="msg_copied">Copied to clipboard</string>
 
-    <string name="group_download">Download APKs</string>
+    <string name="group_download">Download</string>
     <string name="group_patch">Patching</string>
     <string name="group_installing">Installing</string>
 
-    <string name="step_dl_base">Downloading base apk</string>
-    <string name="step_dl_lib">Downloading libraries apk</string>
-    <string name="step_dl_lang">Downloading language apk</string>
-    <string name="step_dl_res">Downloading resources apk</string>
-    <string name="step_dl_mod">Downloading Valenced</string>
+    <string name="step_dl_base">Downloading Discord</string>
+    <string name="step_dl_lib">Downloading native libraries</string>
+    <string name="step_dl_lang">Downloading language pack</string>
+    <string name="step_dl_res">Downloading images for your screen</string>
+    <string name="step_dl_mod">Downloading the Rusty loader</string>
 
-    <string name="step_patch">Patching Discord</string>
-    <string name="step_installing">Installing APKs</string>
+    <string name="step_patch">Patching and signing</string>
+    <string name="step_installing">Installing</string>
 
     <string name="installer_success">Installed successfully</string>
     <string name="installer_aborted">Install canceled</string>
@@ -69,7 +71,7 @@
     <string name="action_retry">Retry</string>
     <string name="action_open_about">Open about</string>
     <string name="action_open_settings">Open settings</string>
-    <string name="action_tap_to_install">Tap to install Valenced for Discord %1$s</string>
+    <string name="action_tap_to_install">Rusty %1$s is available, tap to update</string>
     <string name="action_confirm_exit">Exit anyways</string>
     <string name="action_dismiss_nevermind">Nevermind</string>
     <string name="action_dismiss_no_thanks">No thanks</string>
@@ -93,7 +95,8 @@
     <string name="title_update">Update available!</string>
     <string name="title_about">About</string>
     <string name="title_permission_grant">Grant permissions</string>
-    <string name="title_update_available">New Discord update available!</string>
+    <string name="title_update_available">Rusty update available</string>
+    <string name="title_manager_update_available">Rusty Manager update available</string>
     <string name="title_warning">Warning</string>
     <string name="title_dl_failed">Download failed</string>
     <string name="title_logs">Logs</string>
@@ -118,41 +121,34 @@
     <string name="settings_dynamic_color">Dynamic color</string>
     <string name="settings_dynamic_color_description">Only available on Android 12 and up</string>
     <string name="settings_theme">Theme</string>
-    <string name="settings_check_updates">Check for Discord updates</string>
+    <string name="settings_check_updates">Check for updates</string>
 
     <string name="settings_customization">Customization</string>
-    <string name="settings_customization_description">Customize your Valenced installation</string>
+    <string name="settings_customization_description">Customize your Rusty installation</string>
     <string name="settings_app_name">App name</string>
-    <string name="settings_app_icon">Replace app icon</string>
-    <string name="settings_app_icon_description">Uses the Valenced icon instead of Discord\'s</string>
+    <string name="settings_app_name_description">Leave empty to keep Discord\'s name</string>
 
     <string name="settings_advanced">Advanced</string>
-    <string name="settings_advanced_description">Modify downloading and installation</string>
-    <string name="settings_mirror">Download mirror</string>
+    <string name="settings_advanced_description">Change how Rusty is installed</string>
     <string name="settings_auto_clear_cache">Clear cache automatically</string>
-    <string name="settings_auto_clear_cache_description">Clears cache when Discord gets an update</string>
+    <string name="settings_auto_clear_cache_description">Deletes downloads an update replaced</string>
 
     <string name="settings_developer">Developer only</string>
     <string name="settings_developer_description">These settings may break things if used improperly</string>
-    <string name="settings_module_location">Module location</string>
-    <string name="settings_module_location_description">An Xposed module to patch with instead.</string>
-    <string name="settings_module_location_reset">Reset module location</string>
-    <string name="settings_patch_bundle_location">Patch bundle location</string>
-    <string name="settings_patch_bundle_location_description">A .reseam file to patch with instead. Leave empty for the official release.</string>
     <string name="settings_package_name">Package name</string>
-    <string name="settings_debuggable">Debuggable</string>
-    <string name="settings_debuggable_description">Enable debuggable flag</string>
+    <string name="settings_package_name_description">com.discord replaces Discord. Another name, such as com.discord.phoenix, installs Rusty next to it.</string>
     <string name="settings_allow_downgrade">Allow downgrading</string>
-    <string name="settings_allow_downgrade_description">Bypass downgrade check by Valenced Manager, useful if your device already allows downgrading through root</string>
+    <string name="settings_allow_downgrade_description">Skip Rusty Manager\'s downgrade check, useful if your device already allows downgrading through root</string>
 
     <string name="settings_logs_alternate_lines">Alternate lines</string>
     <string name="settings_logs_line_wrap">Wrap lines</string>
 
-    <string name="update_description">Valenced Manager %1$s is available!</string>
+    <string name="update_description">Rusty Manager %1$s is available!</string>
 
 
     <string name="label_github">GitHub</string>
     <string name="label_discord">Discord</string>
+    <string name="label_rusty">Rusty</string>
     <string name="label_team">Team</string>
     <string name="label_special_thanks">Special thanks</string>
     <string name="label_translate">Translate</string>
@@ -163,8 +159,8 @@
     <string name="battery_opt_dismiss">Later</string>
     <string name="battery_opt_error">Could not open battery optimization settings.</string>
 
-    <string name="version_target">Target: %1$s</string>
-    <string name="version_current">Current: %1$s</string>
+    <string name="version_target">Latest: Rusty %1$s on Discord %2$s</string>
+    <string name="version_current">Installed: Rusty %1$s on Discord %2$s</string>
     <string name="install_method">Install method</string>
     <string name="default_installer">PackageManager (recommended)</string>
     <string name="shizuku_installer">Shizuku</string>
