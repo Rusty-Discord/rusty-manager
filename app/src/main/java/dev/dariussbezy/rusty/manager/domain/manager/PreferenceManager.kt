@@ -13,7 +13,7 @@ class PreferenceManager(context: Context) :
     var packageName by stringPreference("package_name", BuildConfig.MODDED_APP_PACKAGE_NAME)
 
     /** The launcher name to give the patched app; blank keeps Discord's. */
-    var appName by stringPreference("app_name", "")
+    var appName by stringPreference("app_name", "Rusty")
 
     var monet by booleanPreference("monet", false)
 

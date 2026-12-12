@@ -193,75 +193,11 @@ class AboutScreen : Screen {
                 ) {
                     ElevatedCard {
                         ListItem(
-                            text = "Palm",
-                            subtext = "Lead developer of Valenced Manager, which this app is forked from",
-                            imageUrl = "https://github.com/palmdevs.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/Valenced/valenced-manager")
-                            }
-                        )
-                        ListItem(
                             text = "cocobo1",
-                            subtext = "Developer of Valenced Manager",
+                            subtext = "Developer of Valenced",
                             imageUrl = "https://github.com/C0C0B01.png",
                             onClick = {
                                 uriHandler.openUri("https://github.com/C0C0B01")
-                            }
-                        )
-                        ListItem(
-                            text = "Pylix",
-                            subtext = "Past developer of Bunny",
-                            imageUrl = "https://github.com/pylixonly.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/pylixonly")
-                            }
-                        )
-                        ListItem(
-                            text = "Fiery",
-                            subtext = "Past developer of the iOS tweak",
-                            imageUrl = "https://github.com/FieryFlames.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/FieryFlames")
-                            }
-                        )
-                        ListItem(
-                            text = "Maisy",
-                            subtext = "Past developer of Vendetta",
-                            imageUrl = "https://github.com/maisymoe.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/maisymoe")
-                            }
-                        )
-                        ListItem(
-                            text = "Wing",
-                            subtext = "Past developer of Manager",
-                            imageUrl = "https://github.com/wingio.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/wingio")
-                            }
-                        )
-                        ListItem(
-                            text = "Kasi",
-                            subtext = "Past developer of the Xposed Module",
-                            imageUrl = "https://github.com/redstonekasi.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/redstonekasi")
-                            }
-                        )
-                        ListItem(
-                            text = "rushii",
-                            subtext = "Developer of the installer, zip library, and a portions of patching",
-                            imageUrl = "https://github.com/rushiiMachine.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/rushiiMachine")
-                            }
-                        )
-                        ListItem(
-                            text = "Xinto",
-                            subtext = "Developer of the preference manager",
-                            imageUrl = "https://github.com/X1nto.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/X1nto")
                             }
                         )
                     }
