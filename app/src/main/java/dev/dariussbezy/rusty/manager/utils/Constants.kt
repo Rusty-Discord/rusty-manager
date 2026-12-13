@@ -4,8 +4,11 @@ import dev.dariussbezy.rusty.manager.BuildConfig
 
 object Constants {
     val TEAM_MEMBERS = listOf(
-        TeamMember("Darius", "Developer", "dariussbezy"),
+        TeamMember("Darius", "Team", "dariussbezy"),
     )
+
+    /** People thanked on the About screen; the section is hidden while this is empty. */
+    val SPECIAL_THANKS = listOf<TeamMember>()
 }
 
 object Intents {

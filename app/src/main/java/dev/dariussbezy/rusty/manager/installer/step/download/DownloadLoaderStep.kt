@@ -10,7 +10,8 @@ import dev.dariussbezy.rusty.manager.installer.step.download.base.DownloadStep
 import java.io.File
 
 /**
- * Downloads the Rusty loader from the release the target was read from
+ * Downloads the Rusty loader from the release the target was read from, or uses the custom loader
+ * set in the developer settings
  *
  * https://github.com/dariussbezy/Rusty/releases
  */
@@ -24,7 +25,10 @@ class DownloadLoaderStep(
 
     override val urls = listOf(target.loaderUrl)
 
-    override val destination: File = dir.resolve("libphoenix-${target.loaderVersion}.so")
+    /** The loader set in the developer settings, read in place instead of the release's. */
+    private val customLoader: File? = preferenceManager.customLoader.trim().takeIf { it.isNotEmpty() }?.let(::File)
+
+    override val destination: File = customLoader ?: dir.resolve("libphoenix-${target.loaderVersion}.so")
 
     override suspend fun verify() {
         super.verify()
@@ -45,6 +49,11 @@ class DownloadLoaderStep(
 
     override suspend fun run(runner: StepRunner) {
         logger = runner.logger
-        super.run(runner)
+        val custom = customLoader ?: return super.run(runner)
+
+        // Never downloaded over or deleted, unlike a cached download that fails to verify.
+        runner.logger.i("Using the custom loader at ${custom.absolutePath}")
+        check(custom.isFile) { "The custom loader ${custom.absolutePath} is not a readable file" }
+        verify()
     }
 }

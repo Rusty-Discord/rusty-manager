@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import dev.dariussbezy.rusty.manager.BuildConfig
 import dev.dariussbezy.rusty.manager.R
 import dev.dariussbezy.rusty.manager.domain.manager.InstallManager
 import dev.dariussbezy.rusty.manager.domain.manager.PathManager
@@ -43,6 +44,7 @@ class DeveloperSettings: Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
         val prefs: PreferenceManager = get()
+        val installManager: InstallManager = get()
         val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
         Scaffold(
@@ -56,6 +58,39 @@ class DeveloperSettings: Screen {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = DimenUtils.navBarPadding)
             ) {
+                // The package the patched app installs as, and the one the manager looks for.
+                SettingsTextField(
+                    label = stringResource(R.string.settings_package_name),
+                    supportingText = stringResource(R.string.settings_package_name_description),
+                    pref = prefs.packageName,
+                    onPrefChange = {
+                        prefs.packageName = it.trim()
+                        installManager.getInstalled()
+                    }
+                )
+
+                SettingsButton(
+                    label = stringResource(R.string.settings_package_name_reset),
+                    onClick = {
+                        prefs.packageName = BuildConfig.MODDED_APP_PACKAGE_NAME
+                        installManager.getInstalled()
+                    }
+                )
+
+                // Rusty's counterpart of Valenced's custom Xposed module: a local loader to install.
+                SettingsTextField(
+                    label = stringResource(R.string.settings_custom_loader),
+                    supportingText = stringResource(R.string.settings_custom_loader_description),
+                    pref = prefs.customLoader,
+                    error = prefs.customLoader.isNotBlank() && !File(prefs.customLoader.trim()).isFile,
+                    onPrefChange = { prefs.customLoader = it }
+                )
+
+                SettingsButton(
+                    label = stringResource(R.string.settings_custom_loader_reset),
+                    onClick = { prefs.customLoader = "" }
+                )
+
                 SettingsSwitch(
                     label = stringResource(R.string.settings_allow_downgrade),
                     secondaryLabel = stringResource(R.string.settings_allow_downgrade_description),

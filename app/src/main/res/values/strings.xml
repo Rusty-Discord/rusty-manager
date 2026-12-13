@@ -164,4 +164,23 @@
     <string name="install_method">Install method</string>
     <string name="default_installer">PackageManager (recommended)</string>
     <string name="shizuku_installer">Shizuku</string>
+
+    <string name="version_selected">Chosen: Rusty %1$s on Discord %2$s</string>
+    <string name="version_beta_suffix">%1$s (beta)</string>
+    <string name="action_choose_version">Choose version</string>
+    <string name="title_choose_version">Rusty version</string>
+    <string name="version_newest">Newest (%1$s)</string>
+    <string name="label_beta">Beta</string>
+    <string name="label_stable">Stable</string>
+    <string name="msg_no_releases">No releases could be read from GitHub.</string>
+    <string name="msg_version_patcher_note">Every version is patched with the patcher this manager was built with, so much older releases may fail to install.</string>
+    <string name="settings_beta_builds">Beta builds</string>
+    <string name="settings_beta_builds_description">Offer Rusty prereleases as well as stable releases</string>
+    <string name="title_beta_warning">Turn on beta builds?</string>
+    <string name="msg_beta_warning">Beta builds are Rusty prereleases. They are tested less than stable releases and may have bugs, crash or lose settings. Use them only if you can handle that, and turn this off to go back to stable releases.</string>
+    <string name="action_turn_on">Turn on</string>
+    <string name="settings_package_name_reset">Reset package name</string>
+    <string name="settings_custom_loader">Custom loader</string>
+    <string name="settings_custom_loader_description">Path to a Rusty loader (.so) to install instead of the release\'s. Leave blank to download it.</string>
+    <string name="settings_custom_loader_reset">Use the release\'s loader</string>
 </resources>

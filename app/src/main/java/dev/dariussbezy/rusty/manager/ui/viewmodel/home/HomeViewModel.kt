@@ -64,6 +64,17 @@ class HomeViewModel(
         checkForUpdate()
     }
 
+    var showVersionPicker by mutableStateOf(false)
+
+    /** Makes [tag] the release to install, or the newest one for null. */
+    fun selectVersion(tag: String?) {
+        showVersionPicker = false
+        screenModelScope.launch {
+            // A failure is kept in RustyManager.problem for the screen to show.
+            runCatching { rustyManager.select(tag) }
+        }
+    }
+
     fun launchMod() {
         installManager.current?.let {
             val intent = context.packageManager.getLaunchIntentForPackage(it.packageName)?.apply {

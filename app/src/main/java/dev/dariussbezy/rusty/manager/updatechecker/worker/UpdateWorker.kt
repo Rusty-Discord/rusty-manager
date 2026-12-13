@@ -18,7 +18,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 /**
- * Checks GitHub for a newer Rusty for the installed app, and a newer Rusty Manager, and notifies
+ * Checks GitHub for a newer Rusty for the installed app (betas too, with beta builds on), and a newer Rusty Manager, and notifies
  * about each. Android needs the user to confirm an install, so a tap opens the manager.
  */
 class UpdateWorker(
@@ -38,7 +38,7 @@ class UpdateWorker(
 
         installManager.getInstalled()
         val installed = installManager.current ?: return Result.success()
-        val target = runCatching { rustyManager.load(refresh = true) }.getOrNull()
+        val target = runCatching { rustyManager.latest() }.getOrNull()
             ?: return Result.retry()
         val loader = runCatching { InstalledApk.loaderVersion(installed) }.getOrNull()
             ?: return Result.success() // Not a Rusty install: nothing to update

@@ -182,24 +182,35 @@ class AboutScreen : Screen {
                     }
                 }
 
-                Text(
-                    text = stringResource(R.string.label_special_thanks),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(16.dp),
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Box(
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                ) {
-                    ElevatedCard {
-                        ListItem(
-                            text = "cocobo1",
-                            subtext = "Developer of Valenced",
-                            imageUrl = "https://github.com/C0C0B01.png",
-                            onClick = {
-                                uriHandler.openUri("https://github.com/C0C0B01")
+                if (Constants.SPECIAL_THANKS.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.label_special_thanks),
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(16.dp),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Box(
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    ) {
+                        ElevatedCard {
+                            Constants.SPECIAL_THANKS.forEachIndexed { i, person ->
+                                ListItem(
+                                    text = person.name,
+                                    subtext = person.role,
+                                    imageUrl = "https://github.com/${person.username}.png",
+                                    onClick = {
+                                        uriHandler.openUri("https://github.com/${person.username}")
+                                    }
+                                )
+                                if (i != Constants.SPECIAL_THANKS.lastIndex) {
+                                    Divider(
+                                        thickness = 0.5.dp,
+                                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                                        modifier = Modifier.padding(horizontal = 16.dp)
+                                    )
+                                }
                             }
-                        )
+                        }
                     }
                 }
 

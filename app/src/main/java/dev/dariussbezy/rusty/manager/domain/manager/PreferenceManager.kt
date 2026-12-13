@@ -31,6 +31,12 @@ class PreferenceManager(context: Context) :
 
     var logsLineWrap by booleanPreference("logs_line_wrap", false)
 
+    /** Offer Rusty prereleases (betas) as well as stable releases. */
+    var betaBuilds by booleanPreference("beta_builds", false)
+
+    /** A local Rusty loader (.so) to install instead of the release's; blank downloads it. */
+    var customLoader by stringPreference("custom_loader", "")
+
     var allowDowngrade by booleanPreference("allow_downgrade", false)
 
     var hasAskedForBatteryOpt by booleanPreference("has_asked_for_battery_opt", false)

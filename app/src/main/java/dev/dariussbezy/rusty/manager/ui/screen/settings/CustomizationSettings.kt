@@ -23,7 +23,6 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.dariussbezy.rusty.manager.R
-import dev.dariussbezy.rusty.manager.domain.manager.InstallManager
 import dev.dariussbezy.rusty.manager.domain.manager.PreferenceManager
 import dev.dariussbezy.rusty.manager.ui.components.settings.SettingsSwitch
 import dev.dariussbezy.rusty.manager.ui.components.settings.SettingsTextField
@@ -36,7 +35,6 @@ class CustomizationSettings: Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
         val prefs: PreferenceManager = get()
-        val installManager: InstallManager = get()
         val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
         Scaffold(
@@ -56,16 +54,6 @@ class CustomizationSettings: Screen {
                     pref = prefs.appName,
                     onPrefChange = {
                         prefs.appName = it
-                    }
-                )
-
-                SettingsTextField(
-                    label = stringResource(R.string.settings_package_name),
-                    supportingText = stringResource(R.string.settings_package_name_description),
-                    pref = prefs.packageName,
-                    onPrefChange = {
-                        prefs.packageName = it
-                        installManager.getInstalled()
                     }
                 )
             }

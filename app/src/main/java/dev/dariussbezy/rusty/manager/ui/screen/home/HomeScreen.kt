@@ -24,6 +24,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,6 +49,7 @@ import dev.dariussbezy.rusty.manager.ui.widgets.AppIcon
 import dev.dariussbezy.rusty.manager.ui.widgets.dialog.BatteryOptimizationDialog
 import dev.dariussbezy.rusty.manager.ui.widgets.dialog.StoragePermissionsDialog
 import dev.dariussbezy.rusty.manager.ui.widgets.home.CommitList
+import dev.dariussbezy.rusty.manager.ui.widgets.home.VersionPickerDialog
 import dev.dariussbezy.rusty.manager.ui.widgets.updater.UpdateDialog
 import dev.dariussbezy.rusty.manager.utils.DiscordVersion
 import dev.dariussbezy.rusty.manager.utils.navigate
@@ -98,6 +100,15 @@ class HomeScreen : Screen {
             )
         }
 
+        if (viewModel.showVersionPicker) {
+            VersionPickerDialog(
+                releases = viewModel.rustyManager.releases,
+                selectedTag = viewModel.rustyManager.selectedTag,
+                onSelect = viewModel::selectVersion,
+                onDismiss = { viewModel.showVersionPicker = false }
+            )
+        }
+
         // == Screen == //
 
         Scaffold(
@@ -140,16 +151,23 @@ class HomeScreen : Screen {
                     }
 
                     AnimatedVisibility(visible = target != null) {
+                        val loader = target?.loaderVersion.orEmpty()
                         Text(
                             text = stringResource(
-                                R.string.version_target,
-                                target?.loaderVersion.orEmpty(),
+                                if (viewModel.rustyManager.selectedTag != null) R.string.version_selected else R.string.version_target,
+                                if (target?.prerelease == true) stringResource(R.string.version_beta_suffix, loader) else loader,
                                 targetDiscord?.toString() ?: target?.discord?.versionName.orEmpty()
                             ),
                             style = MaterialTheme.typography.labelLarge,
                             color = secondary,
                             textAlign = TextAlign.Center
                         )
+                    }
+
+                    AnimatedVisibility(visible = viewModel.rustyManager.releases.isNotEmpty()) {
+                        TextButton(onClick = { viewModel.showVersionPicker = true }) {
+                            Text(stringResource(R.string.action_choose_version))
+                        }
                     }
 
                     val warning = when {
