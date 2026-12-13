@@ -23,9 +23,9 @@ android {
             .let { (major, minor, patch) -> major * 10000 + minor * 100 + patch }
 
         buildConfigField("String", "MOD_NAME", "\"Rusty\"")
-        buildConfigField("String", "REPO", "\"dariussbezy/Rusty\"")
-        buildConfigField("String", "MANAGER_REPO", "\"dariussbezy/rusty-manager\"")
-        buildConfigField("String", "ORG_LINK", "\"https://github.com/dariussbezy\"")
+        buildConfigField("String", "REPO", "\"Rusty-Discord/Rusty\"")
+        buildConfigField("String", "MANAGER_REPO", "\"Rusty-Discord/rusty-manager\"")
+        buildConfigField("String", "ORG_LINK", "\"https://github.com/Rusty-Discord\"")
         buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"com.discord\"")
         buildConfigField("String", "PATCHER_REF", "\"$patcherRef\"")
 

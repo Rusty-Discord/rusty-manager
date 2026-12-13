@@ -39,15 +39,15 @@ jobs:
         run: |
           ref="$INPUT_REF"
           if [ -z "$ref" ]; then
-            ref=$(gh api repos/dariussbezy/Rusty/releases/latest --jq .tag_name)
+            ref=$(gh api repos/Rusty-Discord/Rusty/releases/latest --jq .tag_name)
           fi
           test -n "$ref"
           echo "RUSTY_REF=$ref" >> "$GITHUB_ENV"
-          echo "Building the patcher from dariussbezy/Rusty@$ref"
+          echo "Building the patcher from Rusty-Discord/Rusty@$ref"
 
       - uses: actions/checkout@v4
         with:
-          repository: dariussbezy/Rusty
+          repository: Rusty-Discord/Rusty
           ref: ${{ env.RUSTY_REF }}
           path: rusty
           persist-credentials: false
@@ -117,4 +117,4 @@ jobs:
           gh release create "v$VERSION" RustyManager.apk
           --repo "${{ github.repository }}" --target "${{ github.sha }}"
           --latest --title "Rusty Manager $VERSION"
-          --notes "Patcher built from dariussbezy/Rusty@$PATCHER_REF"
+          --notes "Patcher built from Rusty-Discord/Rusty@$PATCHER_REF"
